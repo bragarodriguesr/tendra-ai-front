@@ -833,7 +833,7 @@ function ModeloNegocio() {
 }
 
 // Slide 15: o estágio do projeto. A equipe aparece no fechamento (slide 16).
-const EQUIPE = ["Rafael Braga", "Matheus Alcântara", "Mariana Fugimoto", "Renata Lima da Silva", "Everton Santos", "Roberta Vitalina"];
+const EQUIPE = ["Rafael Braga", "Matheus Alcântara", "Mariana Fugimoto", "Renata Lima", "Everton Santos", "Roberta Vitalina"];
 
 function TimeExecucao({ active }) {
   return (
