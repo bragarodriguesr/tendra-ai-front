@@ -46,10 +46,11 @@ const DIGITA_LETRA_MS = 110;
 // Com `after`, o logo completo encolhe para o canto e o texto do slide entra (slides 05, 09 e 16).
 // Sem `title`, começa direto pelo logo no centro (slide 16). `after` pode ser uma função que recebe
 // se a fase final já chegou, para o texto animar só a partir dela. Com `loop`, o logo já no canto
-// segue o ciclo da capa: fica completo por 5 s, desenha-se de novo e repete (slide 16).
+// segue o ciclo da capa: fica completo por 5 s, desenha-se de novo e repete (slide 16). Com `direto`,
+// o título dá lugar ao texto sem o logo no centro: o logo já completo aparece no canto junto com o texto (slide 09).
 const INTRO_LOGO_MS = 4200; // o logo termina de se desenhar aos 4,2 s (a palavra entra por último); o texto vem em seguida, sem pausa
 
-function SectionIntro({ active, title = "", logo, after, className, loop = false }) {
+function SectionIntro({ active, title = "", logo, after, className, loop = false, direto = false }) {
   const comTexto = Boolean(after);
   const final = comTexto ? "after" : "logo";
   const [typed, setTyped] = React.useState(REDUCED ? title.length : 0);
@@ -66,6 +67,10 @@ function SectionIntro({ active, title = "", logo, after, className, loop = false
       t = DIGITA_INICIO_MS;
       for (let k = 1; k <= title.length; k++) later((t += DIGITA_LETRA_MS), () => setTyped(k));
       later((t += 1100), () => setPhase("out"));
+      if (direto && comTexto) {
+        later((t += 650), () => setPhase("after"));
+        return () => timers.forEach(clearTimeout);
+      }
       later((t += 650), () => { setPhase("logo"); ref.current?.replay?.(); });
     } else {
       setPhase("logo");
@@ -73,7 +78,14 @@ function SectionIntro({ active, title = "", logo, after, className, loop = false
     }
     if (comTexto) later((t += INTRO_LOGO_MS), () => setPhase("after"));
     return () => timers.forEach(clearTimeout);
-  }, [active, title, comTexto]);
+  }, [active, title, comTexto, direto]);
+  // Sem a fase do centro, o logo fica parado no quadro completo.
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!direto || !el) return;
+    el.pause?.();
+    el.currentTime = CAPA_LOGO_FINAL;
+  }, [direto, active]);
   const emLaco = loop && comTexto && phase === "after";
   React.useEffect(() => {
     if (!active || REDUCED || !emLaco) return undefined;
@@ -86,7 +98,7 @@ function SectionIntro({ active, title = "", logo, after, className, loop = false
   }, [active, emLaco]);
   const depois = typeof after === "function" ? after(phase === "after") : after;
   return (
-    <div className={["intro", after ? "intro--after" : "", className].filter(Boolean).join(" ")} data-phase={phase}>
+    <div className={["intro", after ? "intro--after" : "", direto ? "intro--direto" : "", className].filter(Boolean).join(" ")} data-phase={phase}>
       {title ? (
         <>
           <h1 className="title intro-title" aria-label={title}>
@@ -691,11 +703,11 @@ function PopupStack({ active }) {
   );
 }
 
-// Slide 09: como no 05, "O negócio" é escrito, o logo se desenha e vai para o canto, e entra a pergunta
-// que liga a persona ao mercado: os slides seguintes respondem a ela.
+// Slide 09: "O negócio" é escrito e dá lugar direto à pergunta que liga a persona ao mercado (sem o logo no centro;
+// o logo já completo aparece no canto). Os slides seguintes respondem a ela.
 function SecaoNegocio({ active }) {
   return (
-    <SectionIntro active={active} title="O negócio" logo="ink" after={
+    <SectionIntro active={active} title="O negócio" logo="ink" direto after={
       <>
         <h2 className="title" style={{ fontSize: "var(--type-title)", lineHeight: 1.12, maxWidth: "26ch" }}>Quantas <span className="mark mark--bloco" style={{ padding: "0 12px" }}>Marinas</span> existem?</h2>
         <p style={{ margin: 0, fontSize: "var(--type-lead)", lineHeight: 1.5, maxWidth: "46ch", color: "var(--ink-200)" }}>
@@ -906,7 +918,7 @@ export const SLIDES = [
   { label: "Introduzindo Tendra.ai", tone: "paper", Component: Produto, notes: "Apresentar o produto como cérebro comercial e técnico da empresa. A janela mostra o passo 00: documentos entrando na base." },
   { label: "Como funciona", tone: "paper", Component: ComoFunciona, notes: "Carrossel com os passos 01 a 04 (importar, gerar com fonte, revisar e aprovar, exportar). Avance com as setas laterais do slide." },
   { label: "Plataforma AI native", tone: "paper", Component: PlataformaIA, notes: "A IA classifica perguntas e documentos por área, entende o edital, redige com fonte e sinaliza contradição; guardrails em código determinístico conferem tudo, e a pessoa aprova." },
-  { label: "Seção: O negócio", tone: "aurora-ink", Component: SecaoNegocio, notes: "Transição: resolvemos a sexta-feira da Marina; a pergunta agora é quantas Marinas existem. \"O negócio\" é escrito, o logo se desenha e vai para o canto, e entra a pergunta. Os próximos slides respondem: por que o problema cresce (10), quantas existem no Brasil e quanto vale (11), como provamos (12), quanto vale para o cliente (13) e como cobramos (14)." },
+  { label: "Seção: O negócio", tone: "aurora-ink", Component: SecaoNegocio, notes: "Transição: resolvemos a sexta-feira da Marina; a pergunta agora é quantas Marinas existem. \"O negócio\" é escrito e dá lugar direto à pergunta, com o logo já no canto. Os próximos slides respondem: por que o problema cresce (10), quantas existem no Brasil e quanto vale (11), como provamos (12), quanto vale para o cliente (13) e como cobramos (14)." },
   { label: "Volume e capacidade", tone: "paper", Component: Volume, notes: "Primeira resposta: mais pedidos chegam ao mesmo time. O volume médio subiu de 153 para 166 e a parcela respondida caiu de 63% para 55%. O estudo não atribui todo o volume que fica sem resposta à capacidade. A taxa média de vitória de 39% é da edição de 2026; 45% é a média histórica de 2019 a 2026. Nenhum desses percentuais foi medido especificamente no Brasil." },
   { label: "Oportunidade no Brasil", tone: "paper", Component: Oportunidade, notes: "Volte à persona: a Marina lidera pré-vendas numa empresa brasileira de software, e é por esse mercado que começamos. O recorte inicial são empresas brasileiras de software, nuvem, infraestrutura e integração que vendem para grandes clientes e respondem com frequência a propostas e questionários de segurança. Contagem e receita são estimativas internas de mercado atendível (SAM), sem censo nem validação primária. A faixa combina 1.500 a 3.000 empresas com R$ 45 a 80 mil de contrato anual hipotético." },
   { label: "Piloto: metas a validar", tone: "paper", Component: Piloto, notes: "A meta de 30% é proposta para o piloto e não foi observada em cliente. Compare a mediana do ciclo da importação à exportação com casos comparáveis do processo atual, separando tempo corrido de horas ativas. A meta de 70% vem do One Pager e mede a similaridade por palavras entre o texto sugerido e o aprovado. Medimos também cobertura de fontes, tratamento de alertas e retrabalho. A taxa de vitória é acompanhada depois, sem atribuir causalidade ao produto, porque preço e concorrência também mudam o desfecho." },

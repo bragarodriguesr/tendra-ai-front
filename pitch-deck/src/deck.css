@@ -107,6 +107,10 @@ button { font-family: inherit; }
 .intro--after[data-phase="after"] .intro-logo { opacity: 1; transform: translate(var(--intro-logo-x, -420px), var(--intro-logo-y, -330px)) scale(var(--intro-logo-s, 0.34)); transition: transform 900ms var(--ease-in-out); }
 .intro--after[data-phase="after"] .intro-after { opacity: 1; visibility: visible; transform: none; transition: opacity 700ms var(--ease-out) 450ms, transform 700ms var(--ease-out) 450ms, visibility 0s; }
 
+/* Slide 09: sem o logo no centro. O logo já completo nasce no canto e aparece junto com o texto, sem se mover. */
+.intro--direto .intro-logo { transform: translate(var(--intro-logo-x, -420px), var(--intro-logo-y, -330px)) scale(var(--intro-logo-s, 0.34)); }
+.intro--direto[data-phase="after"] .intro-logo { transition: opacity 700ms var(--ease-out) 450ms; }
+
 /* Slide 16: o logo vai para o lugar e o tamanho do logo da capa (medidos no palco de 1920×1080);
    o texto fica no pé, como na capa. */
 .intro--fechamento { --intro-logo-x: -427px; --intro-logo-y: -329px; --intro-logo-s: 0.393; }
