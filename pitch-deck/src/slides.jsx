@@ -794,29 +794,43 @@ function Piloto({ active }) {
   );
 }
 
-// Slide 13: simulação do retorno para o cliente; os números contam a cada entrada no slide.
+// Slide 13: o retorno para o cliente em três frentes (especialistas, qualidade e prazo); as horas
+// recuperadas ficam como apoio, numa faixa no pé, e contam a cada entrada no slide.
 const reais = (n) => "R$ " + n.toLocaleString("pt-BR");
+
+const GANHOS = [
+  { icone: "users", t: "Especialistas de volta ao que importa", d: "Tecnologia, segurança e jurídico deixam de responder a mesma pergunta a cada proposta e só entram no que exige decisão, sem desviar do produto, dos incidentes e dos contratos." },
+  { icone: "shield-check", t: "Propostas que não perdem a venda", d: "Cada resposta sai com a fonte vigente ao lado. O que está vencido, sem fonte ou em conflito é sinalizado antes de chegar ao cliente." },
+  { icone: "clock", t: "Prazo cumprido, mais propostas respondidas", d: "Hoje, só 55% das solicitações recebidas são respondidas. Com o rascunho pronto em horas, o time entrega no prazo e disputa mais." }
+];
 
 function Retorno({ active }) {
   return (
     <>
-      <Eyebrow tone="accent" style={{ marginBottom: 26 }}>Retorno para o cliente · simulação</Eyebrow>
-      <Heading maxWidth="24ch" style={{ marginBottom: "var(--gap-title)" }}>Quanto vale o tempo recuperado?</Heading>
-      <div className="retorno">
-        <div className="retorno-item">
-          <div className="title retorno-numero"><Contagem active={active} valor={99} /> h/mês</div>
-          <div className="retorno-texto">de capacidade recuperada</div>
+      <Eyebrow tone="accent" style={{ marginBottom: 26 }}>Retorno para o cliente</Eyebrow>
+      <Heading maxWidth="24ch" style={{ marginBottom: "var(--gap-title)" }}>O ganho vai além das horas</Heading>
+      <ul className="ganhos">
+        {GANHOS.map((g, i) => (
+          <li key={g.t} className={`ganho rise-${i + 1}`}>
+            <span className="ganho-icone" aria-hidden="true"><Icon name={g.icone} size={28} /></span>
+            <div className="card-title ganho-titulo">{g.t}</div>
+            <div className="ganho-texto">{g.d}</div>
+          </li>
+        ))}
+      </ul>
+      <div className="capacidade rise-4">
+        <Eyebrow tone="accent" size={22}>E em capacidade</Eyebrow>
+        <div className="capacidade-numeros">
+          <span className="title capacidade-numero"><Contagem active={active} valor={99} /> h/mês</span>
+          <span className="capacidade-igual" aria-hidden="true">≈</span>
+          <span className="title capacidade-numero"><Contagem active={active} valor={17820} formato={reais} />/mês</span>
         </div>
-        <div className="retorno-item">
-          <div className="title retorno-numero"><Contagem active={active} valor={17820} formato={reais} /></div>
-          <div className="retorno-texto">em capacidade por mês</div>
+        <div className="capacidade-conta">
+          10 propostas × 33 h × 30% menos esforço × R$ 180/h<br />
+          Cobre uma assinatura de R$ 5 mil a partir de 28 h/mês
         </div>
       </div>
-      <div className="retorno-conta">10 propostas/mês × 33 h × 30% de redução de esforço × R$ 180/h</div>
-      <p style={{ margin: "28px 0 0", fontSize: 30, lineHeight: 1.45, color: "var(--ink-200)", maxWidth: "56ch" }}>
-        Com mensalidade hipotética de R$ 5 mil, o valor da capacidade cobre a assinatura a partir de 28 horas recuperadas por mês.
-      </p>
-      <Nota tone="ink">Premissas do cenário · benchmark de esforço Loopio/APMP</Nota>
+      <Nota tone="ink">Cenário ilustrativo · benchmarks Loopio/APMP</Nota>
     </>
   );
 }
@@ -922,7 +936,7 @@ export const SLIDES = [
   { label: "Volume e capacidade", tone: "paper", Component: Volume, notes: "Primeira resposta: mais pedidos chegam ao mesmo time. O volume médio subiu de 153 para 166 e a parcela respondida caiu de 63% para 55%. O estudo não atribui todo o volume que fica sem resposta à capacidade. A taxa média de vitória de 39% é da edição de 2026; 45% é a média histórica de 2019 a 2026. Nenhum desses percentuais foi medido especificamente no Brasil." },
   { label: "Oportunidade no Brasil", tone: "paper", Component: Oportunidade, notes: "Volte à persona: a Marina lidera pré-vendas numa empresa brasileira de software, e é por esse mercado que começamos. O recorte inicial são empresas brasileiras de software, nuvem, infraestrutura e integração que vendem para grandes clientes e respondem com frequência a propostas e questionários de segurança. Contagem e receita são estimativas internas de mercado atendível (SAM), sem censo nem validação primária. A faixa combina 1.500 a 3.000 empresas com R$ 45 a 80 mil de contrato anual hipotético." },
   { label: "Piloto: metas a validar", tone: "paper", Component: Piloto, notes: "A meta de 30% é proposta para o piloto e não foi observada em cliente. Compare a mediana do ciclo da importação à exportação com casos comparáveis do processo atual, separando tempo corrido de horas ativas. A meta de 70% vem do One Pager e mede a similaridade por palavras entre o texto sugerido e o aprovado. Medimos também cobertura de fontes, tratamento de alertas e retrabalho. A taxa de vitória é acompanhada depois, sem atribuir causalidade ao produto, porque preço e concorrência também mudam o desfecho." },
-  { label: "Retorno para o cliente", tone: "ink", Component: Retorno, notes: "Cenário ilustrativo, sem resultado em cliente e sem representar redução de folha. 10 propostas por mês × 33 h = 330 h; uma redução hipotética de 30% no esforço ativo dá 99 h. A R$ 180/h, são R$ 17.820 em capacidade, que pode ir para negociação e novas propostas. A assinatura simulada de R$ 5.000 por mês equivale a R$ 60 mil por ano, dentro da faixa interna: benefício/custo de 3,56× e retorno líquido de 256,4%, antes de implantação, tributos e treinamento. O ponto de equilíbrio é 27,78 h, arredondado para 28 h. A redução de esforço usada aqui deve ser cronometrada separadamente da meta de ciclo." },
+  { label: "Retorno para o cliente", tone: "ink", Component: Retorno, notes: "Cenário ilustrativo, sem resultado em cliente. O valor não está só nas horas. 1) Especialistas: no benchmark, oito pessoas se envolvem, em média, em cada proposta; cada pergunta repetida tira tecnologia, segurança e jurídico do trabalho principal, um custo que vai além do valor da hora. 2) Qualidade: a fonte vigente ao lado de cada resposta e os alertas de fonte antiga, sem fonte, conflito e baixa confiança reduzem o risco de prometer o que não vale ou de perder a venda por uma resposta errada. 3) Prazo e volume: no benchmark, só 55% das solicitações recebidas são respondidas; com o rascunho pronto, o time cumpre o prazo e pode disputar mais. Em capacidade: 10 propostas por mês × 33 h × 30% de redução de esforço = 99 h; a R$ 180/h, R$ 17.820 por mês, sem representar redução de folha. Uma assinatura simulada de R$ 5 mil se paga a partir de 27,78 h por mês, arredondado para 28 h. O piloto mede ciclo, esforço, aceitação e alertas tratados; a taxa de vitória é acompanhada sem atribuir causalidade ao produto." },
   { label: "Modelo de negócio", tone: "paper", Component: ModeloNegocio, notes: "A entrada é por empresas de tecnologia que já têm orçamento ligado ao processo, volume recorrente e exigência de evidência. A cobrança por assento e volume vem do pitch original. A faixa de R$ 45 a 80 mil por ano é hipótese, a validar com compradores e uso real. Nenhuma receita, cliente ou contrato é afirmado." },
   { label: "Time e execução", tone: "aurora-paper", Component: TimeExecucao, notes: "Se a banca perguntar pela tecnologia, o botão no pé do slide abre a stack: Claude pela API da Anthropic, GitHub, Supabase, Render e Vercel, e o papel de cada um; Esc ou o X fecham. O MVP já mostra a experiência de ponta a ponta. O próximo passo é provar o impacto operacional com compradores reais. O teste interno de qualidade em base sintética não substitui a validação com cliente." },
   { label: "Fechamento", tone: "aurora-lime", Component: Fechamento, notes: "Como na abertura da solução: o logo se desenha no centro, vai para o canto, onde se redesenha a cada 5 s, e a frase é digitada; abaixo dela, os nomes da equipe. Encerrar com a mensagem central, \"Não deixe seu negócio parar por uma planilha\", e abrir para perguntas da banca." }

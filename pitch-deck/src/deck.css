@@ -177,12 +177,18 @@ button { font-family: inherit; }
 /* Slide 12: metas do piloto. */
 .meta-numero { font-size: 150px; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
 
-/* Slide 13: retorno simulado, em dois números e a conta que os gera. */
-.retorno { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
-.retorno-item { display: grid; gap: 10px; }
-.retorno-numero { font-size: 150px; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.retorno-texto { font-size: var(--type-lead); line-height: 1.4; color: var(--ink-200); }
-.retorno-conta { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--ink-500); font-family: var(--font-mono); font-size: 30px; line-height: 1.4; color: var(--brand-paper); }
+/* Slide 13: o retorno em três frentes e, no pé, a capacidade recuperada. */
+.ganhos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.ganho { display: grid; align-content: start; gap: 16px; padding-top: 24px; border-top: 1px solid var(--ink-500); }
+/* Limão é preenchimento: o ícone em tinta sobre o quadrado limão. */
+.ganho-icone { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--brand-lime); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; }
+.ganho-titulo { font-size: 34px; line-height: 1.2; color: var(--brand-paper); }
+.ganho-texto { font-size: 24px; line-height: 1.5; color: var(--ink-200); }
+.capacidade { margin-top: 40px; padding: 22px 32px; border-radius: var(--radius-lg); border: 1px solid var(--ink-500); display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 32px; }
+.capacidade-numeros { display: flex; align-items: baseline; gap: 20px; white-space: nowrap; }
+.capacidade-numero { font-size: 48px; line-height: 1; letter-spacing: -0.035em; color: var(--brand-paper); font-variant-numeric: tabular-nums; }
+.capacidade-igual { font-size: 34px; color: var(--ink-200); }
+.capacidade-conta { font-family: var(--font-mono); font-size: 18px; line-height: 1.6; white-space: nowrap; color: var(--ink-200); }
 
 /* Equipe numa linha separada por pontos (slide 16). */
 .equipe { list-style: none; margin: 40px 0 0; padding: 28px 0 0; border-top: 1px solid var(--border-default); display: flex; flex-wrap: wrap; gap: 12px 0; font-size: 28px; line-height: 1.4; color: var(--text-strong); }
