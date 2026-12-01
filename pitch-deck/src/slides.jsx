@@ -217,69 +217,84 @@ function Capa({ active }) {
   );
 }
 
-// Fontes espalhadas (slide 03), uma após a outra, ligadas por um conector limão em gradiente.
+// Fontes em órbita (slide 03): as pessoas no centro; as demais fontes surgem ao redor, em ordem
+// sorteada a cada entrada no slide, formando um círculo, cada uma ligada ao centro por um conector
+// limão em gradiente. Depois de surgir, tudo flutua de leve, sem recomeçar.
 // "mail" e "sheet" vêm do Lucide (ISC), como os demais ícones do DS; o resto usa o <Icon>.
 const FONTE_GLIFOS = {
   mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect>',
   sheet: '<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 9v12"></path><path d="M15 9v12"></path>'
 };
-// Centro do ícone de cada fonte, em px, num quadro de 760×580 (zigue-zague de cima para baixo).
+// Quadro de 760×580: o centro e o raio (elíptico, para caber na altura) do círculo das fontes.
+// A fonte mais à direita termina na mesma margem da faixa tinta do slide.
+const ORBITA_CENTRO = { x: 420, y: 280 };
+const ORBITA_RAIO = { x: 300, y: 200 };
+const PESSOAS = { text: "Pessoas", icon: "users", ...ORBITA_CENTRO };
 const FONTES = [
-  { text: "E-mail", glifo: "mail", x: 110, y: 66 },
-  { text: "PDF antigo", icon: "file-text", x: 640, y: 84 },
-  { text: "Proposta anterior", icon: "archive", x: 150, y: 276 },
-  { text: "Chat", icon: "message-square", x: 620, y: 288 },
-  { text: "Planilha", glifo: "sheet", x: 120, y: 486 },
-  { text: "Pessoas", icon: "users", x: 640, y: 476 }
-];
-const FONTE_LIGACOES = FONTES.slice(1).map((b, i) => {
-  const a = FONTES[i];
-  return { x: a.x, y: a.y, len: Math.hypot(b.x - a.x, b.y - a.y), ang: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI };
+  { text: "E-mail", glifo: "mail" },
+  { text: "PDF antigo", icon: "file-text" },
+  { text: "Chat", icon: "message-square" },
+  { text: "Planilha", glifo: "sheet" },
+  { text: "Proposta anterior", icon: "archive" }
+].map((f, i, todas) => {
+  const a = ((-90 + (360 / todas.length) * i) * Math.PI) / 180;
+  return { ...f, x: ORBITA_CENTRO.x + ORBITA_RAIO.x * Math.cos(a), y: ORBITA_CENTRO.y + ORBITA_RAIO.y * Math.sin(a) };
 });
+const ORBITA_INICIO_MS = 700; // as pessoas surgem primeiro; a primeira fonte vem depois disso
+const ORBITA_PASSO_MS = 650; // intervalo entre uma fonte e a seguinte
+const ORBITA_LIGA_MS = 280; // o conector começa a crescer um pouco antes de a fonte surgir
 
-function FonteIcone({ fonte }) {
-  if (fonte.icon) return <Icon name={fonte.icon} size={48} strokeWidth={1.75} />;
+function FonteIcone({ fonte, size = 48 }) {
+  if (fonte.icon) return <Icon name={fonte.icon} size={size} strokeWidth={1.75} />;
   return (
-    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }} dangerouslySetInnerHTML={{ __html: FONTE_GLIFOS[fonte.glifo] }} />
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }} dangerouslySetInnerHTML={{ __html: FONTE_GLIFOS[fonte.glifo] }} />
   );
 }
 
-// Centro do grupo: as fontes se afastam dele e voltam (flutuação leve).
-const FONTES_CENTRO = { x: FONTES.reduce((t, f) => t + f.x, 0) / FONTES.length, y: FONTES.reduce((t, f) => t + f.y, 0) / FONTES.length };
-const FONTES_CICLO_MS = 10000; // a sequência recomeça a cada 10 s
-const FONTES_SAIDA_MS = 500; // esmaecimento antes de recomeçar
-
-// Posição de cada fonte no instante t (s): vai e volta na direção do centro, com um leve desvio lateral.
-function posicoesDasFontes(t) {
-  return FONTES.map((f, i) => {
-    const dx = f.x - FONTES_CENTRO.x, dy = f.y - FONTES_CENTRO.y, d = Math.hypot(dx, dy) || 1;
-    const radial = 14 * Math.sin((2 * Math.PI * t) / (4.6 + i * 0.35) + i * 1.7);
-    const lateral = 6 * Math.sin((2 * Math.PI * t) / (5.8 + i * 0.27) + i);
-    return { x: f.x + (dx / d) * radial - (dy / d) * lateral, y: f.y + (dy / d) * radial + (dx / d) * lateral };
-  });
+function embaralhar(n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
 
-/** Uma passada da sequência: as fontes surgem uma a uma e flutuam; os conectores acompanham. */
-function FontesCena({ active, saindo }) {
+// Deslocamento de flutuação no instante t (s): uma volta pequena e lenta, diferente para cada item.
+function flutuacao(t, i, amplitude) {
+  return {
+    x: amplitude * Math.sin((2 * Math.PI * t) / (5.2 + i * 0.37) + i * 1.9),
+    y: amplitude * Math.cos((2 * Math.PI * t) / (6.1 + i * 0.29) + i * 1.3)
+  };
+}
+
+/** Uma entrada no slide: as pessoas surgem, depois cada fonte com o seu conector; tudo segue flutuando. */
+function OrbitaCena({ active, ordem }) {
+  const centro = React.useRef(null);
   const nodes = React.useRef([]);
   const links = React.useRef([]);
+  const atraso = FONTES.map((_, i) => ORBITA_INICIO_MS + ordem.indexOf(i) * ORBITA_PASSO_MS);
   React.useEffect(() => {
     if (!active || REDUCED) return undefined;
     let raf = 0;
     const t0 = performance.now();
     const frame = (now) => {
-      const pos = posicoesDasFontes((now - t0) / 1000);
-      pos.forEach((p, i) => {
+      const t = (now - t0) / 1000;
+      const c = flutuacao(t, FONTES.length, 4);
+      const cx = PESSOAS.x + c.x, cy = PESSOAS.y + c.y;
+      if (centro.current) centro.current.style.translate = `${c.x}px ${c.y}px`;
+      FONTES.forEach((f, i) => {
+        const d = flutuacao(t, i, 9);
         const el = nodes.current[i];
-        if (el) el.style.translate = `${p.x - FONTES[i].x}px ${p.y - FONTES[i].y}px`;
-      });
-      links.current.forEach((el, i) => {
-        if (!el) return;
-        const a = pos[i], b = pos[i + 1];
-        el.style.left = `${a.x}px`;
-        el.style.top = `${a.y}px`;
-        el.style.width = `${Math.hypot(b.x - a.x, b.y - a.y)}px`;
-        el.style.transform = `rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI}deg)`;
+        if (el) el.style.translate = `${d.x}px ${d.y}px`;
+        const l = links.current[i];
+        if (l) {
+          const x = f.x + d.x, y = f.y + d.y;
+          l.style.width = `${Math.hypot(x - cx, y - cy)}px`;
+          l.style.left = `${cx}px`;
+          l.style.top = `${cy}px`;
+          l.style.transform = `rotate(${(Math.atan2(y - cy, x - cx) * 180) / Math.PI}deg)`;
+        }
       });
       raf = requestAnimationFrame(frame);
     };
@@ -287,12 +302,21 @@ function FontesCena({ active, saindo }) {
     return () => cancelAnimationFrame(raf);
   }, [active]);
   return (
-    <div className={"fontes" + (saindo ? " is-out" : "")} role="img" aria-label="Fontes espalhadas: e-mail, PDF antigo, proposta anterior, chat, planilha e pessoas">
-      {FONTE_LIGACOES.map((l, i) => (
-        <i key={i} ref={(el) => { links.current[i] = el; }} className="fonte-link" style={{ left: l.x, top: l.y, width: l.len, transform: `rotate(${l.ang}deg)`, "--i": i }} />
-      ))}
+    <div className="orbita" role="img" aria-label="Pessoas no centro, cercadas pelas fontes: e-mail, PDF antigo, chat, planilha e proposta anterior">
       {FONTES.map((f, i) => (
-        <div key={f.text} ref={(el) => { nodes.current[i] = el; }} className="fonte" style={{ left: f.x, top: f.y, "--i": i }} aria-hidden="true">
+        <i
+          key={f.text}
+          ref={(el) => { links.current[i] = el; }}
+          className="orbita-link"
+          style={{ left: PESSOAS.x, top: PESSOAS.y, width: Math.hypot(f.x - PESSOAS.x, f.y - PESSOAS.y), transform: `rotate(${(Math.atan2(f.y - PESSOAS.y, f.x - PESSOAS.x) * 180) / Math.PI}deg)`, animationDelay: `${atraso[i] - ORBITA_LIGA_MS}ms, 0s` }}
+        />
+      ))}
+      <div ref={centro} className="orbita-no orbita-centro" style={{ left: PESSOAS.x, top: PESSOAS.y }} aria-hidden="true">
+        <span className="fonte-icone"><FonteIcone fonte={PESSOAS} size={56} /></span>
+        <span className="fonte-tag">{PESSOAS.text}</span>
+      </div>
+      {FONTES.map((f, i) => (
+        <div key={f.text} ref={(el) => { nodes.current[i] = el; }} className="orbita-no" style={{ left: f.x, top: f.y, animationDelay: `${atraso[i]}ms` }} aria-hidden="true">
           <span className="fonte-icone"><FonteIcone fonte={f} /></span>
           <span className="fonte-tag">{f.text}</span>
         </div>
@@ -301,23 +325,13 @@ function FontesCena({ active, saindo }) {
   );
 }
 
-/** Toca a sequência ao entrar no slide e a recomeça a cada 10 s enquanto ele está na tela. */
+/** Sorteia a ordem das fontes e toca a cena a cada entrada no slide; não recomeça enquanto ele está na tela. */
 function Fontes({ active }) {
-  const [run, setRun] = React.useState(0);
-  const [saindo, setSaindo] = React.useState(false);
-  React.useEffect(() => {
-    if (!active) return undefined;
-    setRun((n) => n + 1);
-    setSaindo(false);
-    if (REDUCED) return undefined;
-    let restart = 0;
-    const ciclo = setInterval(() => {
-      setSaindo(true);
-      restart = setTimeout(() => { setRun((n) => n + 1); setSaindo(false); }, FONTES_SAIDA_MS);
-    }, FONTES_CICLO_MS);
-    return () => { clearInterval(ciclo); clearTimeout(restart); };
+  const [rodada, setRodada] = React.useState({ n: 0, ordem: FONTES.map((_, i) => i) });
+  React.useLayoutEffect(() => {
+    if (active) setRodada((r) => ({ n: r.n + 1, ordem: embaralhar(FONTES.length) }));
   }, [active]);
-  return <FontesCena key={run} active={active} saindo={saindo} />;
+  return <OrbitaCena key={rodada.n} active={active} ordem={rodada.ordem} />;
 }
 
 // Nota de fonte no pé do slide, em mono, como nos slides de referência.
@@ -435,7 +449,7 @@ function Persona({ active }) {
   );
 }
 
-// Slide 03: o processo de hoje, com as fontes espalhadas (animação do antigo slide 02) ao lado.
+// Slide 03: o processo de hoje, com as fontes em órbita das pessoas ao lado.
 const CACA = [
   { n: "01", t: "Buscar", d: "Ela abre propostas antigas, e-mails e pastas em busca de respostas." },
   { n: "02", t: "Confirmar", d: "Ela aciona engenharia, segurança e jurídico para checar o que ainda vale." },
