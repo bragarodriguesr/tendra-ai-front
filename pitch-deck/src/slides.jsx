@@ -718,7 +718,7 @@ function SecaoNegocio({ active }) {
   );
 }
 
-// Slide 06: por que agora. O benchmark global de volume e capacidade, logo depois da abertura da solução.
+// Slide 05: por que agora. O benchmark global de volume e capacidade, logo depois do custo do problema.
 const VOLUME = [
   { valor: 166, sufixo: "", d: "propostas enviadas por ano, em média" },
   { valor: 55, sufixo: "%", d: "das solicitações recebidas são respondidas" },
@@ -929,8 +929,8 @@ const TODOS_OS_SLIDES = [
   { label: "A história", tone: "paper", Component: Persona, notes: "Marina pergunta às 09:41 e, sem resposta, cobra o time às 11:11. Marina é uma personagem fictícia que representa o perfil descrito no One Pager e na mentoria. A fala e o prazo de sexta são cenas ilustrativas, sem atribuição a entrevistados. Quando for útil, explique RFP como solicitação formal de proposta e RFI como solicitação de informações." },
   { label: "A caça à resposta certa", tone: "paper", Component: Caca, notes: "Volte à pergunta sobre segurança: a resposta está na proposta antiga, mas ninguém sabe se a política mudou. Marina segura o envio enquanto espera a confirmação. Cada área perde tempo procurando a mesma informação, e o comercial fica sem previsão." },
   { label: "O custo do problema", tone: "ink", Component: CustoProblema, notes: "As 33 horas são de esforço médio de resposta, não prazo corrido. O tamanho médio de oito pessoas descreve a equipe de propostas: não implica que oito pessoas trabalhem em cada proposta nem que cada uma gaste 33 horas. O relatório aponta 33 h no mid-market e 39 h em enterprise." },
-  { label: "Seção: A solução", tone: "aurora-lime", Component: SecaoSolucao, notes: "\"A solução\" é escrita e dá lugar ao logo animado; com o logo completo, entra a mudança na rotina. Retome a pergunta inicial: Marina abre a fonte e valida se a política é a que vale hoje. Se faltar evidência, ela sabe exatamente o que escalar. O ganho comercial é recuperar tempo para tratar objeções e avançar a venda. Essa é a experiência que o piloto vai validar." },
   { label: "Volume e capacidade", tone: "paper", Component: Volume, notes: "Por que agora: mais pedidos chegam ao mesmo time. O volume médio subiu de 153 para 166 e a parcela respondida caiu de 63% para 55%. O estudo não atribui todo o volume que fica sem resposta à capacidade. A taxa média de vitória de 39% é da edição de 2026; 45% é a média histórica de 2019 a 2026. Nenhum desses percentuais foi medido especificamente no Brasil." },
+  { label: "Seção: A solução", tone: "aurora-lime", Component: SecaoSolucao, notes: "\"A solução\" é escrita e dá lugar ao logo animado; com o logo completo, entra a mudança na rotina. Retome a pergunta inicial: Marina abre a fonte e valida se a política é a que vale hoje. Se faltar evidência, ela sabe exatamente o que escalar. O ganho comercial é recuperar tempo para tratar objeções e avançar a venda. Essa é a experiência que o piloto vai validar." },
   { label: "Introduzindo Tendra.ai", tone: "paper", Component: Produto, notes: "Apresentar o produto como cérebro comercial e técnico da empresa. A janela mostra o passo 00: documentos entrando na base." },
   { label: "Como funciona", tone: "paper", Component: ComoFunciona, notes: "Carrossel com os passos 01 a 04 (importar, gerar com fonte, revisar e aprovar, exportar). Avance com as setas laterais do slide." },
   { label: "Plataforma AI native", tone: "paper", oculto: true, Component: PlataformaIA, notes: "A IA classifica perguntas e documentos por área, entende o edital, redige com fonte e sinaliza contradição; guardrails em código determinístico conferem tudo, e a pessoa aprova." },
