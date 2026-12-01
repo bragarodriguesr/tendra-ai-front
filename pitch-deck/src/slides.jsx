@@ -799,9 +799,9 @@ function Piloto({ active }) {
 const reais = (n) => "R$ " + n.toLocaleString("pt-BR");
 
 const GANHOS = [
-  { icone: "users", t: "Especialistas de volta ao que importa", d: "Tecnologia, segurança e jurídico deixam de responder a mesma pergunta a cada proposta e só entram no que exige decisão, sem desviar do produto, dos incidentes e dos contratos." },
-  { icone: "shield-check", t: "Propostas que não perdem a venda", d: "Cada resposta sai com a fonte vigente ao lado. O que está vencido, sem fonte ou em conflito é sinalizado antes de chegar ao cliente." },
-  { icone: "clock", t: "Prazo cumprido, mais propostas respondidas", d: "Hoje, só 55% das solicitações recebidas são respondidas. Com o rascunho pronto em horas, o time entrega no prazo e disputa mais." }
+  { icone: "users", t: "Especialistas de volta ao que importa" },
+  { icone: "shield-check", t: "Propostas que não perdem a venda" },
+  { icone: "clock", t: "Prazo cumprido, mais propostas respondidas" }
 ];
 
 function Retorno({ active }) {
@@ -809,25 +809,26 @@ function Retorno({ active }) {
     <>
       <Eyebrow tone="accent" style={{ marginBottom: 26 }}>Retorno para o cliente</Eyebrow>
       <Heading maxWidth="24ch" style={{ marginBottom: "var(--gap-title)" }}>O ganho vai além das horas</Heading>
-      <ul className="ganhos">
-        {GANHOS.map((g, i) => (
-          <li key={g.t} className={`ganho rise-${i + 1}`}>
-            <span className="ganho-icone" aria-hidden="true"><Icon name={g.icone} size={28} /></span>
-            <div className="card-title ganho-titulo">{g.t}</div>
-            <div className="ganho-texto">{g.d}</div>
-          </li>
-        ))}
-      </ul>
-      <div className="capacidade rise-4">
-        <Eyebrow tone="accent" size={22}>E em capacidade</Eyebrow>
-        <div className="capacidade-numeros">
-          <span className="title capacidade-numero"><Contagem active={active} valor={99} /> h/mês</span>
-          <span className="capacidade-igual" aria-hidden="true">≈</span>
-          <span className="title capacidade-numero"><Contagem active={active} valor={17820} formato={reais} />/mês</span>
-        </div>
-        <div className="capacidade-conta">
-          10 propostas × 33 h × 30% menos esforço × R$ 180/h<br />
-          Cobre uma assinatura de R$ 5 mil a partir de 28 h/mês
+      <div style={{ margin: "auto 0" }}>
+        <ul className="ganhos">
+          {GANHOS.map((g, i) => (
+            <li key={g.t} className={`ganho rise-${i + 1}`}>
+              <span className="ganho-icone" aria-hidden="true"><Icon name={g.icone} size={34} /></span>
+              <div className="card-title ganho-titulo">{g.t}</div>
+            </li>
+          ))}
+        </ul>
+        <div className="capacidade rise-4">
+          <Eyebrow tone="accent" size={22}>E em capacidade</Eyebrow>
+          <div className="capacidade-numeros">
+            <span className="title capacidade-numero"><Contagem active={active} valor={99} /> h/mês</span>
+            <span className="capacidade-igual" aria-hidden="true">≈</span>
+            <span className="title capacidade-numero"><Contagem active={active} valor={17820} formato={reais} />/mês</span>
+          </div>
+          <div className="capacidade-conta">
+            10 propostas × 33 h × 30% menos esforço × R$ 180/h<br />
+            Cobre uma assinatura de R$ 5 mil a partir de 28 h/mês
+          </div>
         </div>
       </div>
       <Nota tone="ink">Cenário ilustrativo · benchmarks Loopio/APMP</Nota>
