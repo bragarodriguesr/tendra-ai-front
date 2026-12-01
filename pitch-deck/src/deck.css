@@ -179,12 +179,11 @@ button { font-family: inherit; }
 
 /* Slide 13: o retorno em três frentes e, no pé, a capacidade recuperada. */
 .ganhos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-.ganho { display: grid; align-content: start; gap: 16px; padding-top: 24px; border-top: 1px solid var(--ink-500); }
+.ganho { display: grid; align-content: start; gap: 24px; padding-top: 32px; border-top: 1px solid var(--ink-500); }
 /* Limão é preenchimento: o ícone em tinta sobre o quadrado limão. */
-.ganho-icone { width: 56px; height: 56px; border-radius: var(--radius-lg); background: var(--brand-lime); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; }
-.ganho-titulo { font-size: 34px; line-height: 1.2; color: var(--brand-paper); }
-.ganho-texto { font-size: 24px; line-height: 1.5; color: var(--ink-200); }
-.capacidade { margin-top: 40px; padding: 22px 32px; border-radius: var(--radius-lg); border: 1px solid var(--ink-500); display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 32px; }
+.ganho-icone { width: 72px; height: 72px; border-radius: var(--radius-lg); background: var(--brand-lime); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; }
+.ganho-titulo { font-size: 44px; line-height: 1.15; color: var(--brand-paper); }
+.capacidade { margin-top: 72px; padding: 22px 32px; border-radius: var(--radius-lg); border: 1px solid var(--ink-500); display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 32px; }
 .capacidade-numeros { display: flex; align-items: baseline; gap: 20px; white-space: nowrap; }
 .capacidade-numero { font-size: 48px; line-height: 1; letter-spacing: -0.035em; color: var(--brand-paper); font-variant-numeric: tabular-nums; }
 .capacidade-igual { font-size: 34px; color: var(--ink-200); }
