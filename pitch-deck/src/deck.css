@@ -113,6 +113,12 @@ button { font-family: inherit; }
 .intro--direto .intro-logo { transform: translate(var(--intro-logo-x, -420px), var(--intro-logo-y, -330px)) scale(var(--intro-logo-s, 0.34)); }
 .intro--direto[data-phase="after"] .intro-logo { transition: opacity 700ms var(--ease-out) 450ms; }
 
+/* Slide 09: a resposta à pergunta, o mercado inicial, entra um pouco depois do texto. */
+.mercado-inicial { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; margin-top: 16px; padding-top: 36px; border-top: 1px solid var(--ink-500); }
+.mercado-inicial-numero { font-size: 120px; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; color: var(--brand-paper); }
+.mercado-inicial-texto { display: grid; gap: 10px; font-size: var(--type-lead); line-height: 1.35; color: var(--brand-paper); max-width: 18ch; }
+.intro[data-phase="after"] .mercado-inicial { animation: tdr-rise 700ms var(--ease-out) 1100ms both; }
+
 /* Slide 16: o logo vai para o lugar e o tamanho do logo da capa (medidos no palco de 1920×1080);
    o texto fica no pé, como na capa. */
 .intro--fechamento { --intro-logo-x: -427px; --intro-logo-y: -329px; --intro-logo-s: 0.393; }
@@ -252,7 +258,7 @@ button { font-family: inherit; }
 @keyframes tdr-balao { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat.is-on, .chat-sobe, .chat-status, .orbita-no, .orbita-link, .ai-chip, .rise-1, .rise-2, .rise-3, .rise-4, .rise-5, .intro-caret, .type-caret, .stack-popup, .stack-balao { animation: none; }
+  .chat.is-on, .chat-sobe, .chat-status, .orbita-no, .orbita-link, .ai-chip, .rise-1, .rise-2, .rise-3, .rise-4, .rise-5, .intro-caret, .type-caret, .stack-popup, .stack-balao, .intro[data-phase="after"] .mercado-inicial { animation: none; }
   .carousel-track, .intro-title, .intro-logo, .intro-after, .intro--after[data-phase="after"] .intro-logo, .intro--after[data-phase="after"] .intro-after { transition: none; }
 }
 
