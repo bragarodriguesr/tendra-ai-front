@@ -718,7 +718,7 @@ function PopupStack({ active }) {
 }
 
 // Slide 09: "O negócio" é escrito e dá lugar direto à pergunta que liga a persona ao mercado (sem o logo no centro;
-// o logo já completo aparece no canto). Os slides seguintes respondem a ela.
+// o logo já completo aparece no canto). Logo depois entra a resposta: 1.500–3.000 empresas no mercado inicial.
 function SecaoNegocio({ active }) {
   return (
     <SectionIntro active={active} title="O negócio" logo="ink" direto after={
@@ -727,6 +727,13 @@ function SecaoNegocio({ active }) {
         <p style={{ margin: 0, fontSize: "var(--type-lead)", lineHeight: 1.5, maxWidth: "46ch", color: "var(--ink-200)" }}>
           A sexta-feira dela se repete em equipes de propostas no mundo todo. Cada uma é um cliente.
         </p>
+        <div className="mercado-inicial">
+          <div className="title mercado-inicial-numero">1.500–3.000</div>
+          <div className="mercado-inicial-texto">
+            <span>empresas no mercado<br />inicial estimado</span>
+            <MonoLabel as="span" size="mono" uppercase={false} tone="inverse" style={{ fontSize: 20, lineHeight: 1.4, color: "var(--ink-200)", whiteSpace: "nowrap" }}>Estimativa interna · software B2B no Brasil</MonoLabel>
+          </div>
+        </div>
       </>
     } />
   );
@@ -949,8 +956,8 @@ const TODOS_OS_SLIDES = [
   { label: "Introduzindo Tendra.ai", tone: "paper", Component: Produto, notes: "Apresentar o produto como cérebro comercial e técnico da empresa. A janela mostra o passo 00: documentos entrando na base." },
   { label: "Como funciona", tone: "paper", Component: ComoFunciona, notes: "Carrossel com os passos 01 a 04 (importar, gerar com fonte, revisar e aprovar, exportar). Avance com as setas laterais do slide." },
   { label: "Plataforma AI native", tone: "paper", oculto: true, Component: PlataformaIA, notes: "A IA classifica perguntas e documentos por área, entende o edital, redige com fonte e sinaliza contradição; guardrails em código determinístico conferem tudo, e a pessoa aprova." },
-  { label: "Seção: O negócio", tone: "aurora-ink", Component: SecaoNegocio, notes: "Transição: resolvemos a sexta-feira da Marina; a pergunta agora é quantas Marinas existem. \"O negócio\" é escrito e dá lugar direto à pergunta, com o logo já no canto. Os próximos slides respondem: quantas existem no Brasil e quanto vale, como provamos e quanto vale para o cliente." },
-  { label: "Oportunidade no Brasil", tone: "paper", Component: Oportunidade, notes: "Volte à persona: a Marina lidera pré-vendas numa empresa brasileira de software, e é por esse mercado que começamos. O recorte inicial são empresas brasileiras de software, nuvem, infraestrutura e integração que vendem para grandes clientes e respondem com frequência a propostas e questionários de segurança. Contagem e receita são estimativas internas de mercado atendível (SAM), sem censo nem validação primária. A faixa combina 1.500 a 3.000 empresas com R$ 45 a 80 mil de contrato anual hipotético." },
+  { label: "Seção: O negócio", tone: "aurora-ink", Component: SecaoNegocio, notes: "Transição: resolvemos a sexta-feira da Marina; a pergunta agora é quantas Marinas existem. \"O negócio\" é escrito e dá lugar direto à pergunta, com o logo já no canto. Logo abaixo vem a resposta: 1.500 a 3.000 empresas no mercado inicial estimado. O recorte são empresas brasileiras de software, nuvem, infraestrutura e integração que vendem para grandes clientes e respondem com frequência a propostas e questionários de segurança; é uma estimativa interna de mercado atendível (SAM), sem censo nem validação primária. Os próximos slides mostram como provamos e quanto vale para o cliente." },
+  { label: "Oportunidade no Brasil", tone: "paper", oculto: true, Component: Oportunidade, notes: "Volte à persona: a Marina lidera pré-vendas numa empresa brasileira de software, e é por esse mercado que começamos. O recorte inicial são empresas brasileiras de software, nuvem, infraestrutura e integração que vendem para grandes clientes e respondem com frequência a propostas e questionários de segurança. Contagem e receita são estimativas internas de mercado atendível (SAM), sem censo nem validação primária. A faixa combina 1.500 a 3.000 empresas com R$ 45 a 80 mil de contrato anual hipotético." },
   { label: "Piloto: metas a validar", tone: "paper", Component: Piloto, notes: "A meta de 30% é proposta para o piloto e não foi observada em cliente. Compare a mediana do ciclo da importação à exportação com casos comparáveis do processo atual, separando tempo corrido de horas ativas. A meta de 70% vem do One Pager e mede a similaridade por palavras entre o texto sugerido e o aprovado. Medimos também cobertura de fontes, tratamento de alertas e retrabalho. A taxa de vitória é acompanhada depois, sem atribuir causalidade ao produto, porque preço e concorrência também mudam o desfecho." },
   { label: "Retorno para o cliente", tone: "ink", Component: Retorno, notes: "Cenário ilustrativo, sem resultado em cliente. O valor não está só nas horas. 1) Especialistas: no benchmark, oito pessoas se envolvem, em média, em cada proposta; cada pergunta repetida tira tecnologia, segurança e jurídico do trabalho principal, um custo que vai além do valor da hora. 2) Qualidade: a fonte vigente ao lado de cada resposta e os alertas de fonte antiga, sem fonte, conflito e baixa confiança reduzem o risco de prometer o que não vale ou de perder a venda por uma resposta errada. 3) Prazo e volume: no benchmark, só 55% das solicitações recebidas são respondidas; com o rascunho pronto, o time cumpre o prazo e pode disputar mais. Em capacidade: 10 propostas por mês × 33 h × 30% de redução de esforço = 99 h; a R$ 180/h, R$ 17.820 por mês, sem representar redução de folha. Uma assinatura simulada de R$ 5 mil se paga a partir de 27,78 h por mês, arredondado para 28 h. O piloto mede ciclo, esforço, aceitação e alertas tratados; a taxa de vitória é acompanhada sem atribuir causalidade ao produto." },
   { label: "Modelo de negócio", tone: "paper", oculto: true, Component: ModeloNegocio, notes: "A entrada é por empresas de tecnologia que já têm orçamento ligado ao processo, volume recorrente e exigência de evidência. A cobrança por assento e volume vem do pitch original. A faixa de R$ 45 a 80 mil por ano é hipótese, a validar com compradores e uso real. Nenhuma receita, cliente ou contrato é afirmado." },
