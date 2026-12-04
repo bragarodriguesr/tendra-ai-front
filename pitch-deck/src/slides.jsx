@@ -810,7 +810,6 @@ function Piloto({ active }) {
         ))}
       </div>
       <div className="destaque rise-3">Também medimos horas de trabalho, cobertura de fontes e alertas tratados.</div>
-      <Nota>Meta de aceitação no One Pager · redução de ciclo proposta</Nota>
     </>
   );
 }
