@@ -211,7 +211,6 @@ function Capa({ active }) {
       </h1>
       <div className="footer-rule" style={{ borderTop: "1px solid var(--ink-500)" }}>
         <div style={{ fontSize: "var(--type-lead)", lineHeight: 1.5, color: "var(--ink-200)", maxWidth: "42ch" }}>O cérebro comercial e técnico da sua operação.</div>
-        <Eyebrow tone="inverse" style={{ textAlign: "right", lineHeight: 1.7 }}>Novembro 2026<br />Confidencial</Eyebrow>
       </div>
     </>
   );
